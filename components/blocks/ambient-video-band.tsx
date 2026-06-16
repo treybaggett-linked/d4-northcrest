@@ -8,9 +8,10 @@
  * what the firm does, now this band reinforces WHY (the forward-looking
  * advisory angle) before they hit social proof.
  *
- * Video asset: /public/video/ambient-flow.mp4 — generated with ffmpeg from
- * free mathematical filters (no stock footage license needed; original work).
- * Slow-shifting blue luminous gradient. 10-second seamless loop. 326 KB.
+ * Video asset: /public/video/advisor-band.mp4 — produced by Al (AI visual media).
+ * 1920×1080, 12-second seamless loop, 703 KB, no audio, faststart.
+ * Motion weighted center-right; scrim is heavier on the left (text side),
+ * lighter on the right so the motion reads through clearly.
  *
  * Reduced-motion: the <video> element is wrapped in a CSS media query via
  * a Tailwind variant. On reduced-motion the video element is hidden entirely;
@@ -41,7 +42,7 @@ export function AmbientVideoBand() {
       style={{
         // Poster image as CSS background — always visible, is the mobile fallback.
         // On desktop the <video> element sits on top and covers this.
-        backgroundImage: 'url(/video/ambient-flow-poster.jpg)',
+        backgroundImage: 'url(/video/advisor-band-poster.jpg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
@@ -54,21 +55,23 @@ export function AmbientVideoBand() {
           background video per HTML spec and iOS Safari requirements.
       ---------------------------------------------------------------- */}
       <video
-        className='motion-reduce:hidden hidden sm:block absolute inset-0 w-full h-full object-cover opacity-70'
+        className='motion-reduce:hidden hidden sm:block absolute inset-0 w-full h-full object-cover opacity-90'
         autoPlay
         muted
         loop
         playsInline
-        poster='/video/ambient-flow-poster.jpg'
+        poster='/video/advisor-band-poster.jpg'
         aria-hidden='true'
       >
-        <source src='/video/ambient-flow.mp4' type='video/mp4' />
+        <source src='/video/advisor-band.mp4' type='video/mp4' />
       </video>
 
       {/* Dark gradient scrim — ensures text legibility over any video frame.
-          Heavier on the left where text sits, lighter on the right. */}
-      <div className='absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/30' />
-      <div className='absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40' />
+          Kept lighter than before so the video motion reads through clearly.
+          Left half (where text sits) stays legible; right half opens up so the
+          light-band movement is unmistakably visible. */}
+      <div className='absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/10' />
+      <div className='absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/25' />
 
       {/* Content */}
       <div className='relative z-10 w-full px-6 py-20 sm:py-28'>

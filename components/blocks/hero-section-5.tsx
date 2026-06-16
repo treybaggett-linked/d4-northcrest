@@ -43,12 +43,18 @@ function LogoCloud() {
       <div className='logo-marquee-wrapper relative overflow-hidden'>
         {/* The track: set A + set B laid end-to-end, total width = 2× one set.
             CSS animates translateX(0) → translateX(-50%) = exactly one set width.
-            The loop snap is invisible because both halves are identical. */}
-        <div className='logo-marquee-track' style={{ gap: '40px' }}>
+            The loop snap is invisible because both halves are identical.
+            SEAM FIX: each logo item carries equal px padding on both sides (20px
+            each = 40px inter-logo spacing). This makes spacing symmetric across
+            the A→B boundary and the B→A wrap point — flex `gap` only applies
+            between items within the row, so using gap creates a missing 20px
+            half-gap at the seam. Padding-based spacing is uniform everywhere. */}
+        <div className='logo-marquee-track'>
           {LOGO_SET_A.map((logo, i) => (
             <div
               key={`a-${logo.id}-${i}`}
               className='flex shrink-0 items-center opacity-60 transition-opacity duration-200 hover:opacity-90'
+              style={{ paddingLeft: '20px', paddingRight: '20px' }}
               aria-label={logo.label}
             >
               {logo.svg}
@@ -58,6 +64,7 @@ function LogoCloud() {
             <div
               key={`b-${logo.id}-${i}`}
               className='flex shrink-0 items-center opacity-60 transition-opacity duration-200 hover:opacity-90'
+              style={{ paddingLeft: '20px', paddingRight: '20px' }}
               aria-label={logo.label}
               aria-hidden='true'
             >
