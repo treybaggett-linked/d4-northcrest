@@ -179,3 +179,45 @@
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Logo marquee — CSS keyframe slider (Task 2)
+   Constant velocity guaranteed by a single linear keyframe; no JS animation
+   timing recalculation means no speed jumps. Pause/resume is pure CSS via
+   animation-play-state. The track contains two identical sets of logos placed
+   end-to-end so the seam is never visible.
+   prefers-reduced-motion: animation is disabled entirely; the track is static.
+--------------------------------------------------------------------------- */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.logo-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 40s linear infinite;
+  will-change: transform;
+}
+
+/* Pause in place on hover — cursor leaves, animation resumes from same position */
+.logo-marquee-wrapper:hover .logo-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Reduced-motion: disable all animation; show logos statically */
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee-track {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Ambient video band (Task 1)
+   Video is hidden on mobile (shows poster via CSS background-image instead).
+   On sm+ breakpoints the video autoplays.
+--------------------------------------------------------------------------- */
+.ambient-video-band {
+  position: relative;
+  overflow: hidden;
+}
+

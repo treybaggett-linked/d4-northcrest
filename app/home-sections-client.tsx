@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Feature108 } from "@/components/blocks/shadcnblocks-com-feature108";
+import { AmbientVideoBand } from "@/components/blocks/ambient-video-band";
 import { TestimonialsSection } from "@/components/blocks/testimonials-section";
 import { CtaCard } from "@/components/ui/call-to-action-cta";
 import { fadeUp } from "@/lib/motion";
@@ -22,6 +23,9 @@ export function HomeSectionsClient() {
       <motion.div {...fadeUp(0)}>
         <Feature108 />
       </motion.div>
+
+      {/* Ambient video band — forward-looking advisory statement */}
+      <AmbientVideoBand />
 
       {/* Testimonials */}
       <motion.div {...fadeUp(0)}>

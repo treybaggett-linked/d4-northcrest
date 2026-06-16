@@ -2,82 +2,71 @@
 
 import { Button } from '@/components/ui/button';
 import { ProgressiveBlur } from '@/components/ui/progressive-blur';
-import { InfiniteSlider } from '@/components/ui/infinite-slider';
 import { CLIENT_LOGOS } from '@/components/blocks/client-logos';
 import { ChevronRight } from 'lucide-react';
-import { useState, useEffect } from 'react';
 import Link from 'next/link';
 
 // ---------------------------------------------------------------------------
-// Logo cloud — InfiniteSlider (JS, framer-motion) with load-pop fix.
+// Logo cloud — CSS keyframe marquee (Task 2 replacement).
 //
-// Load-pop problem: InfiniteSlider uses react-use-measure to get the track
-// width before it can calculate the animation range. On first paint the width
-// is 0, so the animation starts from the wrong position and you see a jump.
+// WHY CSS over the framer-motion InfiniteSlider:
+//   The JS slider recalculates animation duration on every state/key change
+//   (hover, resize, loop reset), which produces velocity jumps. A CSS
+//   @keyframes animation with `animation-timing-function: linear` is
+//   mathematically constant — the browser interpolates a single translateX
+//   from 0 to -50% at a fixed rate with no recalculation.
 //
-// Fix: mount a local `ready` flag that flips to true after the first
-// requestAnimationFrame tick (by which point the browser has laid out the
-// component and react-use-measure will have fired with a real width).
-// The slider wrapper stays opacity-0 until `ready` is true, then transitions
-// to opacity-100. The user sees nothing until the slider is already moving.
-//
-// Logo repetition: CLIENT_LOGOS has 7 entries. InfiniteSlider duplicates
-// children once internally, giving 14 items. At ~130 px average width + 40 px
-// gap that's ~2,380 px — well above any viewport. The wrap seam is always
-// off-screen. We pass the array three times as children so InfiniteSlider's
-// internal duplication produces 6× — 42 items, ~7,140 px — absolute
-// overkill but guarantees the seam is never visible on any screen.
-//
-// prefers-reduced-motion: InfiniteSlider uses framer-motion's `animate`
-// which automatically halts when the OS reduced-motion preference is set,
-// because framer-motion respects the prefers-reduced-motion media query by
-// reducing/disabling its animations by default in that mode.
+// Behaviors:
+//   - Constant speed at all times (no speed-up/slow-down).
+//   - Full pause on hover via `animation-play-state: paused` (CSS in globals).
+//   - Resumes from exact pause position on mouse-leave (browser native).
+//   - Seamless loop: the track holds two identical logo sets end-to-end; at
+//     -50% the visual is identical to 0%, so the loop snap is invisible.
+//   - No load pop: CSS animations start the transform at 0 immediately on
+//     first paint — there is no layout-measurement step to wait for.
+//   - prefers-reduced-motion: animation: none rule in globals.css makes the
+//     track static; logos are visible and readable, just not scrolling.
 // ---------------------------------------------------------------------------
 
-// Three copies fed as children → InfiniteSlider duplicates once → 6× logos.
-const LOGO_ITEMS = [...CLIENT_LOGOS, ...CLIENT_LOGOS, ...CLIENT_LOGOS];
+// Two sets produce the seamless 50%-loop.
+const LOGO_SET_A = CLIENT_LOGOS;
+const LOGO_SET_B = CLIENT_LOGOS;
 
 function LogoCloud() {
-  // Hide the slider until the browser has had a chance to measure widths,
-  // preventing the pre-measurement pop/jump on initial paint.
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => setReady(true));
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
   return (
     <div className='absolute bottom-0 left-0 right-0 pb-10'>
       <p className='mb-4 text-center text-sm font-medium uppercase tracking-widest text-white/40'>
         Trusted by businesses across the region
       </p>
 
-      {/* Outer container — relative so ProgressiveBlur overlays correctly */}
-      <div className='relative'>
-        {/* Slider fades in once widths are measured — eliminates load pop */}
-        <div
-          className='transition-opacity duration-300'
-          style={{ opacity: ready ? 1 : 0 }}
-        >
-          <InfiniteSlider
-            gap={40}
-            duration={40}
-            durationOnHover={80}
-            className='w-full'
-          >
-            {LOGO_ITEMS.map((logo, i) => (
-              <div
-                key={`${logo.id}-${i}`}
-                className='flex shrink-0 items-center opacity-60 transition-opacity duration-200 hover:opacity-90'
-                aria-label={logo.label}
-              >
-                {logo.svg}
-              </div>
-            ))}
-          </InfiniteSlider>
+      {/* Outer wrapper — overflow hidden + hover target for pause */}
+      <div className='logo-marquee-wrapper relative overflow-hidden'>
+        {/* The track: set A + set B laid end-to-end, total width = 2× one set.
+            CSS animates translateX(0) → translateX(-50%) = exactly one set width.
+            The loop snap is invisible because both halves are identical. */}
+        <div className='logo-marquee-track' style={{ gap: '40px' }}>
+          {LOGO_SET_A.map((logo, i) => (
+            <div
+              key={`a-${logo.id}-${i}`}
+              className='flex shrink-0 items-center opacity-60 transition-opacity duration-200 hover:opacity-90'
+              aria-label={logo.label}
+            >
+              {logo.svg}
+            </div>
+          ))}
+          {LOGO_SET_B.map((logo, i) => (
+            <div
+              key={`b-${logo.id}-${i}`}
+              className='flex shrink-0 items-center opacity-60 transition-opacity duration-200 hover:opacity-90'
+              aria-label={logo.label}
+              aria-hidden='true'
+            >
+              {logo.svg}
+            </div>
+          ))}
         </div>
 
-        {/* Progressive blur fades edges — sits above the slider */}
+        {/* Progressive blur fades edges — sits above the track */}
         <ProgressiveBlur
           direction='left'
           className='pointer-events-none absolute inset-y-0 left-0 w-24'
