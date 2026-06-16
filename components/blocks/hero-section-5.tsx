@@ -4,116 +4,9 @@ import { Button } from '@/components/ui/button';
 import { ProgressiveBlur } from '@/components/ui/progressive-blur';
 import { InfiniteSlider } from '@/components/ui/infinite-slider';
 import { CLIENT_LOGOS } from '@/components/blocks/client-logos';
-import { ChevronRight, Menu, X } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
-
-// ---------------------------------------------------------------------------
-// Logo wordmark
-// ---------------------------------------------------------------------------
-function Logo() {
-  return (
-    <span className='text-lg font-semibold tracking-tight text-white'>
-      Northcrest Advisors
-    </span>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Navigation
-// ---------------------------------------------------------------------------
-const NAV_LINKS = ['Services', 'Industries', 'About', 'Insights'];
-
-function HeroHeader() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-black/70 backdrop-blur-md shadow-sm' : 'bg-transparent'
-      }`}
-    >
-      <div className='mx-auto flex max-w-7xl items-center justify-between px-6 py-4'>
-        {/* Wordmark */}
-        <Logo />
-
-        {/* Desktop nav */}
-        <nav className='hidden items-center gap-8 md:flex'>
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link}
-              href='#'
-              className='text-sm text-white/80 transition-colors hover:text-white'
-            >
-              {link}
-            </a>
-          ))}
-        </nav>
-
-        {/* Desktop CTAs */}
-        <div className='hidden items-center gap-3 md:flex'>
-          <Button
-            variant='outline'
-            size='sm'
-            className='border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white'
-          >
-            Client Portal
-          </Button>
-          <Button
-            size='sm'
-            className='bg-white text-black hover:bg-white/90'
-          >
-            Book a Consult
-          </Button>
-        </div>
-
-        {/* Mobile hamburger */}
-        <button
-          className='text-white md:hidden'
-          onClick={() => setMenuOpen((v) => !v)}
-          aria-label='Toggle menu'
-        >
-          {menuOpen ? <X className='h-6 w-6' /> : <Menu className='h-6 w-6' />}
-        </button>
-      </div>
-
-      {/* Mobile drawer */}
-      {menuOpen && (
-        <div className='border-t border-white/10 bg-black/90 px-6 py-4 md:hidden'>
-          <nav className='flex flex-col gap-4'>
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link}
-                href='#'
-                className='text-sm text-white/80 hover:text-white'
-                onClick={() => setMenuOpen(false)}
-              >
-                {link}
-              </a>
-            ))}
-          </nav>
-          <div className='mt-4 flex flex-col gap-3'>
-            <Button
-              variant='outline'
-              className='w-full border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white'
-            >
-              Client Portal
-            </Button>
-            <Button className='w-full bg-white text-black hover:bg-white/90'>
-              Book a Consult
-            </Button>
-          </div>
-        </div>
-      )}
-    </header>
-  );
-}
+import Link from 'next/link';
 
 // ---------------------------------------------------------------------------
 // Logo cloud — InfiniteSlider (JS, framer-motion) with load-pop fix.
@@ -201,7 +94,7 @@ function LogoCloud() {
 }
 
 // ---------------------------------------------------------------------------
-// Hero section
+// Hero section — no longer includes its own nav (SiteNavbar in layout handles it)
 // ---------------------------------------------------------------------------
 export function HeroSection() {
   return (
@@ -217,11 +110,8 @@ export function HeroSection() {
       {/* Dark gradient overlay for text legibility */}
       <div className='absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/80' />
 
-      {/* Nav */}
-      <HeroHeader />
-
-      {/* Main hero content */}
-      <div className='relative z-10 flex min-h-screen flex-col items-center justify-center px-6 text-center'>
+      {/* Main hero content — pt accounts for fixed navbar height */}
+      <div className='relative z-10 flex min-h-screen flex-col items-center justify-center px-6 text-center pt-20'>
         <div className='mx-auto max-w-4xl'>
           <h1 className='mb-6 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl'>
             Accounting that moves your business forward.
@@ -234,16 +124,20 @@ export function HeroSection() {
             <Button
               size='lg'
               className='bg-white text-black hover:bg-white/90'
+              asChild
             >
-              Book a Consultation
-              <ChevronRight className='ml-1 h-5 w-5' />
+              <Link href='/contact'>
+                Book a Consultation
+                <ChevronRight className='ml-1 h-5 w-5' />
+              </Link>
             </Button>
             <Button
               size='lg'
               variant='outline'
               className='border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white'
+              asChild
             >
-              Explore Services
+              <Link href='/services'>Explore Services</Link>
             </Button>
           </div>
         </div>
