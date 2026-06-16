@@ -1,7 +1,5 @@
-import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
-import { INDUSTRIES } from "@/lib/site-content";
 import type { Metadata } from "next";
+import { IndustriesPageClient } from "./industries-client";
 
 export const metadata: Metadata = {
   title: "Industries",
@@ -10,71 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function IndustriesPage() {
-  return (
-    <div className="flex flex-col">
-      {/* Header band */}
-      <section className="bg-gray-950 pt-36 pb-20">
-        <div className="mx-auto max-w-7xl px-6 text-center">
-          <Badge
-            variant="outline"
-            className="mb-6 border-white/20 text-white/70"
-          >
-            Who We Serve
-          </Badge>
-          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
-            Industries
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/60">
-            We bring deep industry knowledge to every engagement. Your advisor
-            understands the financial nuances, regulatory requirements, and
-            common challenges specific to your field.
-          </p>
-        </div>
-      </section>
-
-      {/* Card grid */}
-      <section className="py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {INDUSTRIES.map((industry) => (
-              <Link
-                key={industry.slug}
-                href={`/industries/${industry.slug}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-shadow hover:shadow-md dark:border-white/10 dark:bg-gray-900/50"
-              >
-                {/* Image */}
-                <div className="overflow-hidden">
-                  <img
-                    src={industry.imageSrc}
-                    alt={industry.title}
-                    className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                </div>
-
-                {/* Content */}
-                <div className="flex flex-1 flex-col p-6">
-                  <h2 className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white">
-                    {industry.title}
-                  </h2>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
-                    {industry.tagline}
-                  </p>
-                  <div className="mt-5 flex items-center gap-1 text-sm font-medium text-gray-900 dark:text-white">
-                    Learn more
-                    <span
-                      className="inline-block transition-transform duration-200 group-hover:translate-x-1"
-                      aria-hidden="true"
-                    >
-                      &rarr;
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
-  );
+  return <IndustriesPageClient />;
 }

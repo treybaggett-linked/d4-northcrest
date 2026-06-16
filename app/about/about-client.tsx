@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { fadeUp } from "@/lib/motion";
 
 const VALUES = [
   {
@@ -36,12 +37,6 @@ const STATS = [
   { value: "6", label: "Industries served" },
 ];
 
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 as const },
-  transition: { duration: 0.5, delay, ease: "easeOut" as const },
-});
 
 export function AboutPageClient() {
   return (

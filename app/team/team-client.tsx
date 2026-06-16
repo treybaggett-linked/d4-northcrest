@@ -6,13 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { TEAM } from "@/lib/site-content";
-
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.15 as const },
-  transition: { duration: 0.45, delay, ease: "easeOut" as const },
-});
+import { fadeUp } from "@/lib/motion";
 
 export function TeamPageClient() {
   return (
