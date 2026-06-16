@@ -133,23 +133,3 @@
   }
 }
 
-/* --------------------------------------------------------------------------
-   Logo-cloud marquee
-   The track contains two identical sets of logos. Animating from 0 → -50%
-   moves exactly one full set to the left, then the loop resets invisibly.
-   No JS measurement needed; the seam is always hidden.
-   -------------------------------------------------------------------------- */
-@keyframes marquee-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-.marquee-track {
-  animation: marquee-scroll 35s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation-play-state: paused;
-  }
-}

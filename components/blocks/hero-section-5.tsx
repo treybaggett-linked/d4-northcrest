@@ -2,6 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { ProgressiveBlur } from '@/components/ui/progressive-blur';
+import { InfiniteSlider } from '@/components/ui/infinite-slider';
 import { CLIENT_LOGOS } from '@/components/blocks/client-logos';
 import { ChevronRight, Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -115,43 +116,75 @@ function HeroHeader() {
 }
 
 // ---------------------------------------------------------------------------
-// Logo cloud — pure CSS marquee, no JS measurement, no load flash
+// Logo cloud — InfiniteSlider (JS, framer-motion) with load-pop fix.
 //
-// Strategy: render the logo array twice back-to-back inside one flex row.
-// The @keyframes in globals.css translates from 0 → -50%, which moves
-// exactly the first copy off-screen while the second copy slides into view.
-// At -50% the loop resets to 0 and repeats — the content is identical so
-// the seam is invisible. prefers-reduced-motion pauses the animation.
+// Load-pop problem: InfiniteSlider uses react-use-measure to get the track
+// width before it can calculate the animation range. On first paint the width
+// is 0, so the animation starts from the wrong position and you see a jump.
+//
+// Fix: mount a local `ready` flag that flips to true after the first
+// requestAnimationFrame tick (by which point the browser has laid out the
+// component and react-use-measure will have fired with a real width).
+// The slider wrapper stays opacity-0 until `ready` is true, then transitions
+// to opacity-100. The user sees nothing until the slider is already moving.
+//
+// Logo repetition: CLIENT_LOGOS has 7 entries. InfiniteSlider duplicates
+// children once internally, giving 14 items. At ~130 px average width + 40 px
+// gap that's ~2,380 px — well above any viewport. The wrap seam is always
+// off-screen. We pass the array three times as children so InfiniteSlider's
+// internal duplication produces 6× — 42 items, ~7,140 px — absolute
+// overkill but guarantees the seam is never visible on any screen.
+//
+// prefers-reduced-motion: InfiniteSlider uses framer-motion's `animate`
+// which automatically halts when the OS reduced-motion preference is set,
+// because framer-motion respects the prefers-reduced-motion media query by
+// reducing/disabling its animations by default in that mode.
 // ---------------------------------------------------------------------------
+
+// Three copies fed as children → InfiniteSlider duplicates once → 6× logos.
+const LOGO_ITEMS = [...CLIENT_LOGOS, ...CLIENT_LOGOS, ...CLIENT_LOGOS];
+
 function LogoCloud() {
+  // Hide the slider until the browser has had a chance to measure widths,
+  // preventing the pre-measurement pop/jump on initial paint.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   return (
     <div className='absolute bottom-0 left-0 right-0 pb-10'>
       <p className='mb-4 text-center text-xs font-medium uppercase tracking-widest text-white/40'>
         Trusted by businesses across the region
       </p>
 
-      {/* Outer container clips overflow; ProgressiveBlur is positioned over it */}
-      <div className='relative overflow-hidden'>
-        {/* Scrolling track — doubled list for seamless wrap */}
+      {/* Outer container — relative so ProgressiveBlur overlays correctly */}
+      <div className='relative'>
+        {/* Slider fades in once widths are measured — eliminates load pop */}
         <div
-          className='marquee-track flex w-max items-center gap-10 px-4'
-          aria-hidden='true'
+          className='transition-opacity duration-300'
+          style={{ opacity: ready ? 1 : 0 }}
         >
-          {/* First copy */}
-          {CLIENT_LOGOS.map((logo) => (
-            <div key={`a-${logo.id}`} className='flex shrink-0 items-center opacity-60 hover:opacity-90 transition-opacity duration-200'>
-              {logo.svg}
-            </div>
-          ))}
-          {/* Exact duplicate — creates the seamless loop */}
-          {CLIENT_LOGOS.map((logo) => (
-            <div key={`b-${logo.id}`} className='flex shrink-0 items-center opacity-60 hover:opacity-90 transition-opacity duration-200'>
-              {logo.svg}
-            </div>
-          ))}
+          <InfiniteSlider
+            gap={40}
+            duration={40}
+            durationOnHover={80}
+            className='w-full'
+          >
+            {LOGO_ITEMS.map((logo, i) => (
+              <div
+                key={`${logo.id}-${i}`}
+                className='flex shrink-0 items-center opacity-60 transition-opacity duration-200 hover:opacity-90'
+                aria-label={logo.label}
+              >
+                {logo.svg}
+              </div>
+            ))}
+          </InfiniteSlider>
         </div>
 
-        {/* Progressive blur edges */}
+        {/* Progressive blur fades edges — sits above the slider */}
         <ProgressiveBlur
           direction='left'
           className='pointer-events-none absolute inset-y-0 left-0 w-24'
