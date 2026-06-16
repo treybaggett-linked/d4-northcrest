@@ -12,15 +12,15 @@ export function SiteFooter() {
           <div className="lg:col-span-1">
             <Link
               href="/"
-              className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white"
+              className="font-heading text-xl font-normal tracking-tight text-gray-900 dark:text-white"
             >
               Northcrest Advisors
             </Link>
-            <p className="mt-3 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+            <p className="mt-3 text-base leading-relaxed text-gray-500 dark:text-gray-400">
               Accounting, tax, and advisory services for businesses that need a
               financial partner, not just a number cruncher.
             </p>
-            <div className="mt-6 space-y-1 text-sm text-gray-500 dark:text-gray-400">
+            <div className="mt-6 space-y-1 text-base text-gray-500 dark:text-gray-400">
               <p>1200 Commerce Drive, Suite 400</p>
               <p>Northcrest, ST 00000</p>
               <p className="mt-2">
@@ -52,7 +52,7 @@ export function SiteFooter() {
                 <li key={s.slug}>
                   <Link
                     href={`/services/${s.slug}`}
-                    className="text-sm text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+                    className="text-base text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
                   >
                     {s.title}
                   </Link>
@@ -71,7 +71,7 @@ export function SiteFooter() {
                 <li key={i.slug}>
                   <Link
                     href={`/industries/${i.slug}`}
-                    className="text-sm text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+                    className="text-base text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
                   >
                     {i.title}
                   </Link>
@@ -96,7 +96,7 @@ export function SiteFooter() {
                 <li key={label}>
                   <Link
                     href={href}
-                    className="text-sm text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+                    className="text-base text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
                   >
                     {label}
                   </Link>

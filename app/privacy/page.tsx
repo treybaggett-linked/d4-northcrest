@@ -20,10 +20,10 @@ export default function PrivacyPage() {
       {/* Header band */}
       <section className="bg-gray-950 pt-36 pb-16">
         <div className="mx-auto max-w-3xl px-6">
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h1 className="font-heading text-4xl font-normal tracking-tight text-white sm:text-5xl">
             Privacy Policy
           </h1>
-          <p className="mt-3 text-sm text-white/50">
+          <p className="mt-3 text-base text-white/50">
             Last updated: {LAST_UPDATED}
           </p>
         </div>
@@ -40,10 +40,10 @@ export default function PrivacyPage() {
             counsel-reviewed text before publishing this site publicly.
           </div>
 
-          <div className="prose prose-gray dark:prose-invert max-w-none space-y-10 text-base leading-relaxed text-gray-600 dark:text-gray-400">
+          <div className="prose prose-gray dark:prose-invert max-w-none space-y-10 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
 
             <section aria-labelledby="privacy-intro">
-              <h2 id="privacy-intro" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="privacy-intro" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 1. Introduction
               </h2>
               <p className="mt-4">
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
             </section>
 
             <section aria-labelledby="privacy-collect">
-              <h2 id="privacy-collect" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="privacy-collect" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 2. Information We Collect
               </h2>
               <p className="mt-4">
@@ -93,7 +93,7 @@ export default function PrivacyPage() {
             </section>
 
             <section aria-labelledby="privacy-use">
-              <h2 id="privacy-use" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="privacy-use" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 3. How We Use Your Information
               </h2>
               <p className="mt-4">We use the information we collect to:</p>
@@ -113,7 +113,7 @@ export default function PrivacyPage() {
             </section>
 
             <section aria-labelledby="privacy-share">
-              <h2 id="privacy-share" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="privacy-share" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 4. Sharing Your Information
               </h2>
               <p className="mt-4">
@@ -135,7 +135,7 @@ export default function PrivacyPage() {
             </section>
 
             <section aria-labelledby="privacy-cookies">
-              <h2 id="privacy-cookies" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="privacy-cookies" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 5. Cookies
               </h2>
               <p className="mt-4">
@@ -148,7 +148,7 @@ export default function PrivacyPage() {
             </section>
 
             <section aria-labelledby="privacy-security">
-              <h2 id="privacy-security" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="privacy-security" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 6. Data Security
               </h2>
               <p className="mt-4">
@@ -161,7 +161,7 @@ export default function PrivacyPage() {
             </section>
 
             <section aria-labelledby="privacy-retention">
-              <h2 id="privacy-retention" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="privacy-retention" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 7. Data Retention
               </h2>
               <p className="mt-4">
@@ -172,7 +172,7 @@ export default function PrivacyPage() {
             </section>
 
             <section aria-labelledby="privacy-rights">
-              <h2 id="privacy-rights" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="privacy-rights" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 8. Your Rights
               </h2>
               <p className="mt-4">
@@ -184,7 +184,7 @@ export default function PrivacyPage() {
             </section>
 
             <section aria-labelledby="privacy-children">
-              <h2 id="privacy-children" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="privacy-children" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 9. Children&apos;s Privacy
               </h2>
               <p className="mt-4">
@@ -196,7 +196,7 @@ export default function PrivacyPage() {
             </section>
 
             <section aria-labelledby="privacy-changes">
-              <h2 id="privacy-changes" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="privacy-changes" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 10. Changes to This Policy
               </h2>
               <p className="mt-4">
@@ -208,7 +208,7 @@ export default function PrivacyPage() {
             </section>
 
             <section aria-labelledby="privacy-contact">
-              <h2 id="privacy-contact" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="privacy-contact" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 11. Contact Us
               </h2>
               <p className="mt-4">

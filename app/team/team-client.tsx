@@ -19,13 +19,13 @@ export function TeamPageClient() {
           </Badge>
           <motion.h1
             {...fadeUp(0)}
-            className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl"
+            className="font-heading text-5xl font-normal tracking-tight text-white sm:text-6xl md:text-7xl"
           >
             Meet our team
           </motion.h1>
           <motion.p
             {...fadeUp(0.1)}
-            className="mx-auto mt-6 max-w-2xl text-lg text-white/60"
+            className="mx-auto mt-6 max-w-2xl text-xl text-white/60"
           >
             Our advisors bring deep technical expertise and a genuine commitment
             to understanding your business — not just your balance sheet.
@@ -55,13 +55,13 @@ export function TeamPageClient() {
 
                 {/* Copy */}
                 <div className="flex flex-1 flex-col p-6">
-                  <h2 className="text-base font-semibold text-gray-900 dark:text-white">
+                  <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
                     {member.name}
                   </h2>
-                  <p className="mt-0.5 text-sm font-medium text-gray-500 dark:text-gray-400">
+                  <p className="mt-0.5 text-base font-medium text-gray-500 dark:text-gray-400">
                     {member.title}
                   </p>
-                  <p className="mt-4 flex-1 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+                  <p className="mt-4 flex-1 text-base leading-relaxed text-gray-500 dark:text-gray-400">
                     {member.bio}
                   </p>
                 </div>
@@ -75,10 +75,10 @@ export function TeamPageClient() {
       <section className="bg-gray-950 py-20">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <motion.div {...fadeUp(0)}>
-            <h2 className="mb-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="font-heading mb-4 text-4xl font-normal tracking-tight text-white sm:text-5xl">
               Work with advisors who know your name.
             </h2>
-            <p className="mb-8 text-lg text-white/60">
+            <p className="mb-8 text-xl text-white/60">
               Every Northcrest client has a dedicated advisor relationship.
               Book a consultation and we&apos;ll introduce you to the right person
               for your situation.

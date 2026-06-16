@@ -17,13 +17,13 @@ export function InsightsPageClient() {
           </Badge>
           <motion.h1
             {...fadeUp(0)}
-            className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl"
+            className="font-heading text-5xl font-normal tracking-tight text-white sm:text-6xl md:text-7xl"
           >
             Perspectives from the team
           </motion.h1>
           <motion.p
             {...fadeUp(0.1)}
-            className="mx-auto mt-6 max-w-2xl text-lg text-white/60"
+            className="mx-auto mt-6 max-w-2xl text-xl text-white/60"
           >
             Practical guidance on tax, accounting, and financial strategy for
             business owners who want to stay ahead.
@@ -62,10 +62,10 @@ export function InsightsPageClient() {
                       </span>
                     </div>
 
-                    <h2 className="text-lg font-semibold leading-snug tracking-tight text-gray-900 dark:text-white">
+                    <h2 className="text-xl font-semibold leading-snug tracking-tight text-gray-900 dark:text-white">
                       {article.title}
                     </h2>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+                    <p className="mt-2 flex-1 text-base leading-relaxed text-gray-500 dark:text-gray-400">
                       {article.excerpt}
                     </p>
 

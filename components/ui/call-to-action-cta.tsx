@@ -93,10 +93,10 @@ const CtaCard = React.forwardRef<HTMLDivElement, CtaCardProps>(
         >
           {/* Left column — copy */}
           <motion.div variants={itemVariants} className="flex flex-col gap-4">
-            <h2 className="text-3xl font-bold leading-tight text-white md:text-4xl">
+            <h2 className="font-heading text-4xl font-normal leading-tight text-white md:text-5xl">
               {title}
             </h2>
-            <p className="text-base leading-relaxed text-white/80">{description}</p>
+            <p className="text-lg leading-relaxed text-white/80">{description}</p>
           </motion.div>
 
           {/* Right column — form or link CTA */}

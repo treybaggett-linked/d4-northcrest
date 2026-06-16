@@ -44,10 +44,10 @@ export function TestimonialsSection() {
     <section className="py-32 bg-gray-50 dark:bg-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-foreground sm:text-4xl">
+          <h2 className="font-heading text-4xl font-normal tracking-tight text-gray-900 dark:text-foreground sm:text-5xl">
             What our clients say
           </h2>
-          <p className="mt-4 text-lg text-gray-600 dark:text-muted-foreground">
+          <p className="mt-4 text-xl text-gray-600 dark:text-muted-foreground">
             Real results from business owners who trust Northcrest with their finances.
           </p>
         </div>

@@ -43,10 +43,10 @@ export default function ContactPage() {
           <Badge variant="outline" className="mb-6 border-white/20 text-white/70">
             Get in Touch
           </Badge>
-          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
+          <h1 className="font-heading text-5xl font-normal tracking-tight text-white sm:text-6xl md:text-7xl">
             Let&apos;s talk.
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/60">
+          <p className="mx-auto mt-6 max-w-2xl text-xl text-white/60">
             Book a free 30-minute consultation or send us a message. We respond
             to every inquiry within one business day.
           </p>
@@ -59,7 +59,7 @@ export default function ContactPage() {
           <div className="grid gap-16 lg:grid-cols-3 lg:items-start">
             {/* Contact info sidebar */}
             <aside className="lg:col-span-1">
-              <h2 className="mb-8 text-xl font-semibold tracking-tight text-gray-900 dark:text-white">
+              <h2 className="mb-8 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">
                 Contact information
               </h2>
               <ul className="space-y-8">
@@ -77,14 +77,14 @@ export default function ContactPage() {
                           <a
                             key={i}
                             href={href}
-                            className="mt-1 block text-sm text-gray-700 hover:text-gray-900 transition-colors dark:text-gray-300 dark:hover:text-white"
+                            className="mt-1 block text-base text-gray-700 hover:text-gray-900 transition-colors dark:text-gray-300 dark:hover:text-white"
                           >
                             {line}
                           </a>
                         ) : (
                           <p
                             key={i}
-                            className="mt-1 text-sm text-gray-700 dark:text-gray-300"
+                            className="mt-1 text-base text-gray-700 dark:text-gray-300"
                           >
                             {line}
                           </p>
@@ -119,7 +119,7 @@ export default function ContactPage() {
 
             {/* Form panel */}
             <div className="lg:col-span-2">
-              <h2 className="mb-8 text-xl font-semibold tracking-tight text-gray-900 dark:text-white">
+              <h2 className="mb-8 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">
                 Send us a message
               </h2>
               <div className="rounded-2xl border border-gray-100 bg-white p-8 shadow-sm dark:border-white/10 dark:bg-gray-900/50">

@@ -100,10 +100,10 @@ export function Feature108({
         {/* Section header */}
         <div className="mb-12 flex flex-col items-center gap-4 text-center">
           <Badge variant="outline">{badge}</Badge>
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+          <h2 className="font-heading text-4xl font-normal tracking-tight sm:text-5xl lg:text-6xl">
             {heading}
           </h2>
-          <p className="max-w-2xl text-muted-foreground sm:text-lg">
+          <p className="max-w-2xl text-lg text-muted-foreground sm:text-xl">
             {description}
           </p>
         </div>
@@ -120,7 +120,7 @@ export function Feature108({
                 key={tab.value}
                 value={tab.value}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-none border-b-2 border-transparent px-4 py-3 text-sm font-medium text-muted-foreground transition-colors",
+                  "inline-flex items-center gap-2 rounded-none border-b-2 border-transparent px-4 py-3 text-base font-medium text-muted-foreground transition-colors",
                   "hover:text-foreground",
                   "data-[state=active]:border-primary data-[state=active]:text-foreground",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
@@ -145,10 +145,10 @@ export function Feature108({
                   <Badge className="w-fit" variant="outline">
                     {tab.badge}
                   </Badge>
-                  <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                  <h3 className="font-heading text-3xl font-normal tracking-tight sm:text-4xl">
                     {tab.title}
                   </h3>
-                  <p className="text-muted-foreground sm:text-lg leading-relaxed">
+                  <p className="text-lg text-muted-foreground leading-relaxed sm:text-xl">
                     {tab.description}
                   </p>
                   <div>

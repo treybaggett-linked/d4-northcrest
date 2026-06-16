@@ -48,7 +48,7 @@ function LogoCloud() {
 
   return (
     <div className='absolute bottom-0 left-0 right-0 pb-10'>
-      <p className='mb-4 text-center text-xs font-medium uppercase tracking-widest text-white/40'>
+      <p className='mb-4 text-center text-sm font-medium uppercase tracking-widest text-white/40'>
         Trusted by businesses across the region
       </p>
 
@@ -113,10 +113,10 @@ export function HeroSection() {
       {/* Main hero content — pt accounts for fixed navbar height */}
       <div className='relative z-10 flex min-h-screen flex-col items-center justify-center px-6 text-center pt-20'>
         <div className='mx-auto max-w-4xl'>
-          <h1 className='mb-6 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl'>
+          <h1 className='mb-6 font-heading text-5xl font-normal leading-none tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl'>
             Accounting that moves your business forward.
           </h1>
-          <p className='mx-auto mb-10 max-w-2xl text-lg text-white/70 sm:text-xl'>
+          <p className='mx-auto mb-10 max-w-2xl text-xl text-white/70 sm:text-2xl'>
             Tax, bookkeeping, and advisory services built for growing businesses
             that need a financial partner, not just a number cruncher.
           </p>

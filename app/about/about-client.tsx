@@ -56,13 +56,13 @@ export function AboutPageClient() {
           </Badge>
           <motion.h1
             {...fadeUp(0)}
-            className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl"
+            className="font-heading text-5xl font-normal tracking-tight text-white sm:text-6xl md:text-7xl"
           >
             Built on a simple idea: you deserve better.
           </motion.h1>
           <motion.p
             {...fadeUp(0.1)}
-            className="mx-auto mt-6 max-w-2xl text-lg text-white/60"
+            className="mx-auto mt-6 max-w-2xl text-xl text-white/60"
           >
             Northcrest Advisors was founded because the founders believed most
             accounting firms were getting the fundamentals wrong. Not the
@@ -76,10 +76,10 @@ export function AboutPageClient() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
             <motion.div {...fadeUp(0)}>
-              <h2 className="text-3xl font-semibold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+              <h2 className="font-heading text-4xl font-normal tracking-tight text-gray-900 dark:text-white sm:text-5xl">
                 Why we started Northcrest
               </h2>
-              <div className="mt-6 space-y-5 text-base leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg">
+              <div className="mt-6 space-y-5 text-lg leading-relaxed text-gray-600 dark:text-gray-400 sm:text-xl">
                 <p>
                   Northcrest Advisors grew out of a frustration shared by its
                   founding partners: too many business owners were getting
@@ -128,10 +128,10 @@ export function AboutPageClient() {
                 {...fadeUp(i * 0.08)}
                 className="text-center"
               >
-                <div className="text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl">
+                <div className="font-heading text-5xl font-normal tracking-tight text-gray-900 dark:text-white sm:text-6xl">
                   {stat.value}
                 </div>
-                <div className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                <div className="mt-2 text-base text-gray-500 dark:text-gray-400">
                   {stat.label}
                 </div>
               </motion.div>
@@ -147,10 +147,10 @@ export function AboutPageClient() {
             <Badge variant="outline" className="mb-4">
               How We Work
             </Badge>
-            <h2 className="text-3xl font-semibold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+            <h2 className="font-heading text-4xl font-normal tracking-tight text-gray-900 dark:text-white sm:text-5xl">
               The values behind the work
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-base text-gray-500 dark:text-gray-400 sm:text-lg">
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-500 dark:text-gray-400 sm:text-xl">
               These are not marketing copy. They are the standards we hold
               ourselves to in every client relationship.
             </p>
@@ -163,10 +163,10 @@ export function AboutPageClient() {
                 {...fadeUp(i * 0.08)}
                 className="rounded-2xl border border-gray-100 bg-white p-8 dark:border-white/10 dark:bg-gray-900/50"
               >
-                <h3 className="mb-3 text-base font-semibold text-gray-900 dark:text-white">
+                <h3 className="mb-3 text-lg font-semibold text-gray-900 dark:text-white">
                   {value.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+                <p className="text-base leading-relaxed text-gray-500 dark:text-gray-400">
                   {value.description}
                 </p>
               </motion.div>
@@ -179,10 +179,10 @@ export function AboutPageClient() {
       <section className="bg-gray-950 py-20">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <motion.div {...fadeUp(0)}>
-            <h2 className="mb-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="font-heading mb-4 text-4xl font-normal tracking-tight text-white sm:text-5xl">
               Ready to work with a firm that actually shows up?
             </h2>
-            <p className="mb-8 text-lg text-white/60">
+            <p className="mb-8 text-xl text-white/60">
               Book a free 30-minute consultation. No pressure, no commitment —
               just a conversation about where you are and where you want to go.
             </p>

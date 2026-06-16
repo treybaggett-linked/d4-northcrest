@@ -14,10 +14,10 @@ export function ClientPortalContent() {
           <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10">
             <Lock className="h-8 w-8 text-white" aria-hidden="true" />
           </div>
-          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          <h1 className="font-heading text-5xl font-normal tracking-tight text-white sm:text-6xl">
             Client Portal
           </h1>
-          <p className="mx-auto mt-6 max-w-xl text-lg text-white/60">
+          <p className="mx-auto mt-6 max-w-xl text-xl text-white/60">
             Secure document sharing and communication for Northcrest Advisors
             clients. Sign in below or contact us to set up your access.
           </p>
@@ -28,10 +28,10 @@ export function ClientPortalContent() {
       <section className="py-20">
         <div className="mx-auto max-w-md px-6">
           <div className="rounded-2xl border border-gray-100 bg-white p-8 shadow-sm dark:border-white/10 dark:bg-gray-900/50">
-            <h2 className="mb-1 text-xl font-semibold tracking-tight text-gray-900 dark:text-white">
+            <h2 className="mb-1 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">
               Sign in
             </h2>
-            <p className="mb-6 text-sm text-gray-500 dark:text-gray-400">
+            <p className="mb-6 text-base text-gray-500 dark:text-gray-400">
               Enter your credentials to access your client account.
             </p>
 
@@ -47,7 +47,7 @@ export function ClientPortalContent() {
                 <div>
                   <label
                     htmlFor="portal-email"
-                    className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300"
+                    className="mb-1.5 block text-base font-medium text-gray-700 dark:text-gray-300"
                   >
                     Email address
                   </label>
@@ -63,7 +63,7 @@ export function ClientPortalContent() {
                 <div>
                   <label
                     htmlFor="portal-password"
-                    className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300"
+                    className="mb-1.5 block text-base font-medium text-gray-700 dark:text-gray-300"
                   >
                     Password
                   </label>

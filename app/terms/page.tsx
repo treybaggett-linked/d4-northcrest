@@ -20,10 +20,10 @@ export default function TermsPage() {
       {/* Header band */}
       <section className="bg-gray-950 pt-36 pb-16">
         <div className="mx-auto max-w-3xl px-6">
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h1 className="font-heading text-4xl font-normal tracking-tight text-white sm:text-5xl">
             Terms of Service
           </h1>
-          <p className="mt-3 text-sm text-white/50">
+          <p className="mt-3 text-base text-white/50">
             Last updated: {LAST_UPDATED}
           </p>
         </div>
@@ -40,10 +40,10 @@ export default function TermsPage() {
             counsel-reviewed text before publishing this site publicly.
           </div>
 
-          <div className="prose prose-gray dark:prose-invert max-w-none space-y-10 text-base leading-relaxed text-gray-600 dark:text-gray-400">
+          <div className="prose prose-gray dark:prose-invert max-w-none space-y-10 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
 
             <section aria-labelledby="terms-acceptance">
-              <h2 id="terms-acceptance" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="terms-acceptance" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 1. Acceptance of Terms
               </h2>
               <p className="mt-4">
@@ -55,7 +55,7 @@ export default function TermsPage() {
             </section>
 
             <section aria-labelledby="terms-site-use">
-              <h2 id="terms-site-use" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="terms-site-use" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 2. Use of the Site
               </h2>
               <p className="mt-4">
@@ -80,7 +80,7 @@ export default function TermsPage() {
             </section>
 
             <section aria-labelledby="terms-no-advice">
-              <h2 id="terms-no-advice" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="terms-no-advice" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 3. No Professional Advice
               </h2>
               <p className="mt-4">
@@ -93,7 +93,7 @@ export default function TermsPage() {
             </section>
 
             <section aria-labelledby="terms-ip">
-              <h2 id="terms-ip" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="terms-ip" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 4. Intellectual Property
               </h2>
               <p className="mt-4">
@@ -106,7 +106,7 @@ export default function TermsPage() {
             </section>
 
             <section aria-labelledby="terms-links">
-              <h2 id="terms-links" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="terms-links" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 5. Third-Party Links
               </h2>
               <p className="mt-4">
@@ -118,7 +118,7 @@ export default function TermsPage() {
             </section>
 
             <section aria-labelledby="terms-disclaimer">
-              <h2 id="terms-disclaimer" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="terms-disclaimer" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 6. Disclaimer of Warranties
               </h2>
               <p className="mt-4">
@@ -130,7 +130,7 @@ export default function TermsPage() {
             </section>
 
             <section aria-labelledby="terms-liability">
-              <h2 id="terms-liability" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="terms-liability" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 7. Limitation of Liability
               </h2>
               <p className="mt-4">
@@ -142,7 +142,7 @@ export default function TermsPage() {
             </section>
 
             <section aria-labelledby="terms-privacy">
-              <h2 id="terms-privacy" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="terms-privacy" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 8. Privacy
               </h2>
               <p className="mt-4">
@@ -158,7 +158,7 @@ export default function TermsPage() {
             </section>
 
             <section aria-labelledby="terms-changes">
-              <h2 id="terms-changes" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="terms-changes" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 9. Changes to These Terms
               </h2>
               <p className="mt-4">
@@ -170,7 +170,7 @@ export default function TermsPage() {
             </section>
 
             <section aria-labelledby="terms-governing">
-              <h2 id="terms-governing" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="terms-governing" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 10. Governing Law
               </h2>
               <p className="mt-4">
@@ -182,7 +182,7 @@ export default function TermsPage() {
             </section>
 
             <section aria-labelledby="terms-contact">
-              <h2 id="terms-contact" className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h2 id="terms-contact" className="text-2xl font-semibold text-gray-900 dark:text-white">
                 11. Contact
               </h2>
               <p className="mt-4">

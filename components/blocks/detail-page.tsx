@@ -75,7 +75,7 @@ export function DetailPage({ item, section }: DetailPageProps) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
-                className="text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl"
+                className="font-heading text-4xl font-normal leading-tight tracking-tight text-white sm:text-5xl md:text-6xl"
               >
                 {item.title}
               </motion.h1>
@@ -83,7 +83,7 @@ export function DetailPage({ item, section }: DetailPageProps) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
-                className="mt-4 text-lg text-white/60"
+                className="mt-4 text-xl text-white/60"
               >
                 {item.tagline}
               </motion.p>
@@ -127,7 +127,7 @@ export function DetailPage({ item, section }: DetailPageProps) {
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-16 lg:grid-cols-3">
             <div className="lg:col-span-2">
-              <h2 className="mb-8 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white sm:text-3xl">
+              <h2 className="font-heading mb-8 text-3xl font-normal tracking-tight text-gray-900 dark:text-white sm:text-4xl">
                 How we approach {item.title.toLowerCase()}
               </h2>
               <div className="space-y-5">
@@ -139,7 +139,7 @@ export function DetailPage({ item, section }: DetailPageProps) {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
-                    className="text-base leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg"
+                    className="text-lg leading-relaxed text-gray-600 dark:text-gray-400 sm:text-xl"
                   >
                     {paragraph}
                   </motion.p>
@@ -165,7 +165,7 @@ export function DetailPage({ item, section }: DetailPageProps) {
                       className="flex items-start gap-3"
                     >
                       <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-gray-400 dark:text-gray-500" />
-                      <span className="text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+                      <span className="text-base leading-relaxed text-gray-700 dark:text-gray-300">
                         {highlight}
                       </span>
                     </motion.li>
@@ -186,10 +186,10 @@ export function DetailPage({ item, section }: DetailPageProps) {
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="mb-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="font-heading mb-4 text-4xl font-normal tracking-tight text-white sm:text-5xl">
               Ready to get started?
             </h2>
-            <p className="mb-8 text-lg text-white/60">
+            <p className="mb-8 text-xl text-white/60">
               Book a free 30-minute consultation. We&apos;ll review your situation and
               explain exactly how we can help.
             </p>

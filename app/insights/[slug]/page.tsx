@@ -70,7 +70,7 @@ export default async function InsightDetailPage({
             {article.category}
           </Badge>
 
-          <h1 className="text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+          <h1 className="font-heading text-4xl font-normal leading-tight tracking-tight text-white sm:text-5xl md:text-6xl">
             {article.title}
           </h1>
 
@@ -100,7 +100,7 @@ export default async function InsightDetailPage({
             {article.body.map((paragraph, i) => (
               <p
                 key={i}
-                className="mb-5 text-base leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg"
+                className="mb-6 text-lg leading-relaxed text-gray-600 dark:text-gray-400 sm:text-xl"
               >
                 {paragraph}
               </p>
@@ -122,10 +122,10 @@ export default async function InsightDetailPage({
       {/* Closing CTA */}
       <section className="bg-gray-950 py-20">
         <div className="mx-auto max-w-4xl px-6 text-center">
-          <h2 className="mb-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="font-heading mb-4 text-4xl font-normal tracking-tight text-white sm:text-5xl">
             Questions about your situation?
           </h2>
-          <p className="mb-8 text-lg text-white/60">
+          <p className="mb-8 text-xl text-white/60">
             Book a free 30-minute consultation. We&apos;ll review your position and
             give you a clear picture of how we can help.
           </p>

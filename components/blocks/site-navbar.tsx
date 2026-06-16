@@ -64,7 +64,7 @@ function DropdownPanel({
             <span className="block text-sm font-medium text-white group-hover:text-white">
               {item.label}
             </span>
-            <span className="mt-0.5 block text-xs text-white/50 leading-snug line-clamp-1">
+            <span className="mt-0.5 block text-xs text-white/50 leading-relaxed line-clamp-1">
               {item.tagline}
             </span>
           </Link>
@@ -174,7 +174,7 @@ export function SiteNavbar({
         <Link
           href="/"
           className={cn(
-            "text-lg font-semibold tracking-tight transition-colors",
+            "font-heading text-xl font-normal tracking-tight transition-colors",
             isTransparent ? "text-white" : "text-gray-900"
           )}
         >
@@ -189,31 +189,44 @@ export function SiteNavbar({
             onMouseEnter={() => openDropdown("services")}
             onMouseLeave={scheduleClose}
           >
-            <button
-              type="button"
-              aria-haspopup="true"
-              aria-expanded={activeDropdown === "services"}
-              onClick={() =>
-                setActiveDropdown(
-                  activeDropdown === "services" ? null : "services"
-                )
-              }
-              onFocus={() => openDropdown("services")}
-              className={cn(
-                "inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
-                isTransparent
-                  ? "text-white/80 hover:text-white focus-visible:ring-white"
-                  : "text-gray-600 hover:text-gray-900 focus-visible:ring-gray-900"
-              )}
-            >
-              Services
-              <ChevronDown
+            <div className="inline-flex items-center">
+              <Link
+                href="/services"
                 className={cn(
-                  "h-3.5 w-3.5 transition-transform duration-200",
-                  activeDropdown === "services" ? "rotate-180" : ""
+                  "rounded-l-md px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+                  isTransparent
+                    ? "text-white/80 hover:text-white focus-visible:ring-white"
+                    : "text-gray-600 hover:text-gray-900 focus-visible:ring-gray-900"
                 )}
-              />
-            </button>
+              >
+                Services
+              </Link>
+              <button
+                type="button"
+                aria-haspopup="true"
+                aria-expanded={activeDropdown === "services"}
+                aria-label="Toggle Services menu"
+                onClick={() =>
+                  setActiveDropdown(
+                    activeDropdown === "services" ? null : "services"
+                  )
+                }
+                onFocus={() => openDropdown("services")}
+                className={cn(
+                  "rounded-r-md px-1 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+                  isTransparent
+                    ? "text-white/80 hover:text-white focus-visible:ring-white"
+                    : "text-gray-600 hover:text-gray-900 focus-visible:ring-gray-900"
+                )}
+              >
+                <ChevronDown
+                  className={cn(
+                    "h-3.5 w-3.5 transition-transform duration-200",
+                    activeDropdown === "services" ? "rotate-180" : ""
+                  )}
+                />
+              </button>
+            </div>
 
             <div
               onMouseEnter={cancelClose}
@@ -235,31 +248,44 @@ export function SiteNavbar({
             onMouseEnter={() => openDropdown("industries")}
             onMouseLeave={scheduleClose}
           >
-            <button
-              type="button"
-              aria-haspopup="true"
-              aria-expanded={activeDropdown === "industries"}
-              onClick={() =>
-                setActiveDropdown(
-                  activeDropdown === "industries" ? null : "industries"
-                )
-              }
-              onFocus={() => openDropdown("industries")}
-              className={cn(
-                "inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
-                isTransparent
-                  ? "text-white/80 hover:text-white focus-visible:ring-white"
-                  : "text-gray-600 hover:text-gray-900 focus-visible:ring-gray-900"
-              )}
-            >
-              Industries
-              <ChevronDown
+            <div className="inline-flex items-center">
+              <Link
+                href="/industries"
                 className={cn(
-                  "h-3.5 w-3.5 transition-transform duration-200",
-                  activeDropdown === "industries" ? "rotate-180" : ""
+                  "rounded-l-md px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+                  isTransparent
+                    ? "text-white/80 hover:text-white focus-visible:ring-white"
+                    : "text-gray-600 hover:text-gray-900 focus-visible:ring-gray-900"
                 )}
-              />
-            </button>
+              >
+                Industries
+              </Link>
+              <button
+                type="button"
+                aria-haspopup="true"
+                aria-expanded={activeDropdown === "industries"}
+                aria-label="Toggle Industries menu"
+                onClick={() =>
+                  setActiveDropdown(
+                    activeDropdown === "industries" ? null : "industries"
+                  )
+                }
+                onFocus={() => openDropdown("industries")}
+                className={cn(
+                  "rounded-r-md px-1 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+                  isTransparent
+                    ? "text-white/80 hover:text-white focus-visible:ring-white"
+                    : "text-gray-600 hover:text-gray-900 focus-visible:ring-gray-900"
+                )}
+              >
+                <ChevronDown
+                  className={cn(
+                    "h-3.5 w-3.5 transition-transform duration-200",
+                    activeDropdown === "industries" ? "rotate-180" : ""
+                  )}
+                />
+              </button>
+            </div>
 
             <div
               onMouseEnter={cancelClose}

@@ -20,13 +20,13 @@ export function IndustriesPageClient() {
           </Badge>
           <motion.h1
             {...fadeUp(0)}
-            className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl"
+            className="font-heading text-5xl font-normal tracking-tight text-white sm:text-6xl md:text-7xl"
           >
             Industries
           </motion.h1>
           <motion.p
             {...fadeUp(0.1)}
-            className="mx-auto mt-6 max-w-2xl text-lg text-white/60"
+            className="mx-auto mt-6 max-w-2xl text-xl text-white/60"
           >
             We bring deep industry knowledge to every engagement. Your advisor
             understands the financial nuances, regulatory requirements, and
@@ -57,10 +57,10 @@ export function IndustriesPageClient() {
 
                   {/* Content */}
                   <div className="flex flex-1 flex-col p-6">
-                    <h2 className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white">
+                    <h2 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-white">
                       {industry.title}
                     </h2>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+                    <p className="mt-2 flex-1 text-base leading-relaxed text-gray-500 dark:text-gray-400">
                       {industry.tagline}
                     </p>
                     <div className="mt-5 flex items-center gap-1 text-sm font-medium text-gray-900 dark:text-white">

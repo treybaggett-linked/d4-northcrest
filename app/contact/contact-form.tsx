@@ -63,7 +63,7 @@ export function ContactForm() {
         <div className="sm:col-span-1">
           <label
             htmlFor="contact-name"
-            className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300"
+            className="mb-1.5 block text-base font-medium text-gray-700 dark:text-gray-300"
           >
             Full name <span aria-hidden="true" className="text-red-500">*</span>
           </label>
@@ -89,7 +89,7 @@ export function ContactForm() {
         <div className="sm:col-span-1">
           <label
             htmlFor="contact-email"
-            className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300"
+            className="mb-1.5 block text-base font-medium text-gray-700 dark:text-gray-300"
           >
             Email address <span aria-hidden="true" className="text-red-500">*</span>
           </label>
@@ -115,7 +115,7 @@ export function ContactForm() {
         <div className="sm:col-span-1">
           <label
             htmlFor="contact-phone"
-            className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300"
+            className="mb-1.5 block text-base font-medium text-gray-700 dark:text-gray-300"
           >
             Phone number{" "}
             <span className="text-xs text-gray-400 dark:text-gray-500">
@@ -135,7 +135,7 @@ export function ContactForm() {
         <div className="sm:col-span-1">
           <label
             htmlFor="contact-company"
-            className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300"
+            className="mb-1.5 block text-base font-medium text-gray-700 dark:text-gray-300"
           >
             Company{" "}
             <span className="text-xs text-gray-400 dark:text-gray-500">
@@ -155,7 +155,7 @@ export function ContactForm() {
         <div className="sm:col-span-2">
           <label
             htmlFor="contact-service"
-            className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300"
+            className="mb-1.5 block text-base font-medium text-gray-700 dark:text-gray-300"
           >
             Service of interest{" "}
             <span className="text-xs text-gray-400 dark:text-gray-500">
@@ -184,7 +184,7 @@ export function ContactForm() {
         <div className="sm:col-span-2">
           <label
             htmlFor="contact-message"
-            className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300"
+            className="mb-1.5 block text-base font-medium text-gray-700 dark:text-gray-300"
           >
             Message <span aria-hidden="true" className="text-red-500">*</span>
           </label>
